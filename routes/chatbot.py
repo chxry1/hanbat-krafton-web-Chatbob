@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 chatbot_bp = Blueprint('chatbot', __name__)
 
 # MongoDB 연결
-MONGO_URI = os.getenv("MONGO_URI", "mongodb+srv://rlaalsco8:UEqJNHZE4LRTRyAH@myowncloudmongodb.ls6rso4.mongodb.net/?retryWrites=true&w=majority&appName=MyOwnCloudMongoDB")
+MONGO_URI = os.environ["MONGO_URI"]
 client_mongo = MongoClient(MONGO_URI)
 db = client_mongo["O2A"]
 chat_sessions = db["chat_sessions"]

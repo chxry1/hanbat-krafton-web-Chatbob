@@ -8,10 +8,7 @@ import os, re
 sign_bp = Blueprint("sign", __name__)
 
 # MongoDB 연결
-MONGO_URI = os.getenv(
-    "MONGO_URI",
-    "mongodb+srv://rlaalsco8:UEqJNHZE4LRTRyAH@myowncloudmongodb.ls6rso4.mongodb.net/?retryWrites=true&w=majority&appName=MyOwnCloudMongoDB"
-)
+MONGO_URI = os.environ["MONGO_URI"]
 client = MongoClient(MONGO_URI)
 db = client["O2A"]
 users = db["users"]

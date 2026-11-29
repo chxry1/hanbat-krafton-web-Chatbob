@@ -18,5 +18,6 @@ Python, Flask, Jinja2, MongoDB, OpenAI API / HTML·CSS·JavaScript
 AI 코딩 도구를 활용해 구현했고, 저는 기능 구성, API 연동, 배포를 맡았습니다.
 
 ## 실행
-pip install -r requirements.txt
-python app.py
+1. `.env.example`을 `.env`로 복사하고 `MONGO_URI`, `OPENAI_API_KEY`, `SECRET_KEY` 값을 채웁니다. (`.env`는 커밋하지 않습니다)
+2. 의존성 설치: `pip install -r requirements.txt`
+3. 서버 실행: `python app.py`

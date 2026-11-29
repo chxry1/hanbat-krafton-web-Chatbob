@@ -1,5 +1,6 @@
 # routes/search.py - 검색 기능 백엔드 API
 
+import os
 from flask import Blueprint, request, jsonify
 from pymongo import MongoClient
 import re
@@ -11,8 +12,8 @@ search_bp = Blueprint('search', __name__)
 
 # MongoDB Atlas 클라우드 데이터베이스 연결
 try:
-    # 연결 문자열 (실제 프로덕션에서는 환경변수로 관리해야 함)
-    MONGO_URI = "mongodb+srv://rlaalsco8:UEqJNHZE4LRTRyAH@myowncloudmongodb.ls6rso4.mongodb.net/?retryWrites=true&w=majority&appName=MyOwnCloudMongoDB"
+    # 연결 문자열은 환경변수 MONGO_URI(.env)에서 읽는다
+    MONGO_URI = os.environ["MONGO_URI"]
     client = MongoClient(MONGO_URI)
     db = client["O2A"]  # 데이터베이스 이름
     posts_collection = db["posts"]  # 레시피 게시글 컬렉션
